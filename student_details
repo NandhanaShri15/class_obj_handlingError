@@ -1,0 +1,24 @@
+class Student:
+    def __init__(self):
+        self.roll=0
+        self.name=""
+        self.marks=[]
+        self.total=0.0
+        self.avg=0.0
+    def get1(self):
+        self.roll=int(input("Enter Roll no.:"))
+        self.name=input("Enter name:")
+        self.marks=list(map(float,input("Enter 5 sub marks:").split()))
+    def calculate(self):
+        self.total=sum(self.marks)
+        self.avg=self.total/len(self.marks)
+    def display(self):
+            print("\nStudent Details")
+            print("Roll no:",self.roll)
+            print("Name:",self.name)
+            print("Total:",self.total)
+            print("Average:",self.avg)
+s=Student()
+s.get1()
+s.calculate()
+s.display()
