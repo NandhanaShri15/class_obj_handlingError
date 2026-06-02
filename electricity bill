@@ -1,0 +1,24 @@
+class electricity:
+    def __init__(self,u):
+        self.u=u
+        self.bill=0.0
+    def calculate(self):
+        if self.u<=100 and self.u>0:
+            self.bill=0
+        elif self.u<=200 and self.u>100:
+            self.bill=(self.u-100)*1.5
+            print("Amount:",self.bill)
+        elif 200<self.u<=300:
+            self.bill=((self.u-200)*2.5)+(100*1.5)
+            print("Amount:",self.bill)
+        elif 300<self.u<=400:
+            self.bill=((self.u-300)*4)+(100*2.5)+(100*1.5)
+            print("Amount:",self.bill)
+        elif self.u>400:
+            self.bill=((self.u-400)*5)+(100*4)+(100*2.5)+(100*1.5)
+            print("Amount:",self.bill)
+        else:
+            print("Invalid ")
+u=int(input("Enter no. of units:"))
+e=electricity(u)
+e.calculate()
