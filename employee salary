@@ -1,0 +1,15 @@
+class employee:
+    def __init__(self,id,name,bp):
+        self.id = id
+        self.name = name
+        self.bp = bp
+    def calculate(self):
+        da=0.10*self.bp
+        hra=0.20*self.bp
+        gs=self.bp+da+hra
+        print("ID:",self.id,"\nName:",self.name,"\nGross Salary",gs)
+id=int(input("Enter ID:"))
+name=input("Enter Name:")
+bp=float(input("Employee basic pay:"))
+e=employee(id,name,bp)
+e.calculate()
