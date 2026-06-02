@@ -1,0 +1,30 @@
+class InvalidLoginError(Exception):
+    pass
+class AccountLockedError(Exception):
+    pass
+class LoginSystem:
+    def __init__(self,username,password):
+        self.u=username
+        self.p=password
+        self.a=0
+    def login(self):
+        try:
+            for i in range(3):
+                try:
+                  user=input("Enter Username:")
+                  pwd=input("Enter Password:")
+                  if user==self.u and pwd==self.p:
+                     print("Login Successful")
+                     self.a=0
+                     return 1
+                  else:
+                     self.a+=1
+                     raise InvalidLoginError()
+                except InvalidLoginError:
+                  print("Invalid Username or Password")
+            raise AccountLockedError()
+        except AccountLockedError:
+            print("Account locked due to too many attempts")
+            return 0
+o=LoginSystem("nandhu",'21665')
+o.login()
