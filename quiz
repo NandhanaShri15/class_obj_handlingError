@@ -1,0 +1,27 @@
+class InvalidOptionError(Exception):
+    pass
+class quiz:
+    def __init__(self):
+        self.q=["1)Capital of Japan?\nA)Tokyo\nB)Hiroshima\nC)Nagoya\n","2)2.5+7=?\nA)57\nB)8.5\nC)9.5\n","3)Fastest land animal?\nA)Lion\nB)Cheetah\nC)Tiger\n","4)No. of continents?\nA)7\nB)9\nC)3\n","5)Capital of USA?\nA)New York\nB)Baston\nC)Wasington\n","6)Largest planet?\nA)Mars\nB)Jupiter\nC)Earth\n","7)Sun rises in?\nA)West\nB)North\nC)East\n","8)Largest mammal?\nA)Blue whale\nB)Elephant\nC)Ray"]
+        self.ans=['A','C','B','A','C','B','C','A']
+        self.score=0
+    def start_quiz(self):
+        for i in range(len(self.q)):
+            try:
+                print(self.q[i])
+                answer=input("\nEnter option(A/B/C:").upper()
+                if answer not in['A','B','C']:
+                    raise InvalidOptionError
+                if self.ans[i]==answer:
+                    self.score+=1
+                else:
+                    print("Wrong Answer")
+            except InvalidOptionError:
+                print("Invalid Option")
+    def display(self):
+        print("Total score:",self.score,"/8",end="")
+c=quiz()
+print("\t\t---Quiz started---")
+c.start_quiz()
+print("\t\t---Quiz finished---")
+c.display()
