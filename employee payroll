@@ -1,0 +1,43 @@
+class employee:
+    def __init__(self):
+        self.id=""
+        self.name=""
+        self.salary=""
+    def get1(self,n):
+        l=[]
+        for i in range(n):
+            print("Employee %i"%(i+1))
+            self.id=input("ID:")
+            self.name=input("Name:")
+            self.salary=int(input("Salary:"))
+            l.append((self.id,self.name,self.salary))
+            self.emp=tuple(l)
+    def display(self):
+        print(f"{'id':<10}{'Name':<20}{'Salary':<20}")
+        for i in self.emp:
+            print(f"{i[0]:<10}{i[1]:<20}{i[2]:<20}")
+    def search(self):
+        s=input("Enter employee id to be searched:")
+        for i in self.emp:
+            if i[0]==s:
+                print("ID:",i[0],"\nName:",i[1],"\nSalary:",i[2])
+            break
+        else:
+            print("Employee not found")
+    def high(self):
+        m=self.emp[0]
+        for i in self.emp:
+            if i[2]>m[2]:
+                m=i
+        print("Employee with highest salary")
+        print("ID:",m[0],"\nName:",m[1],"\nSalary:",m[2])
+        print("Employee details whose salary is above 50000")
+        for i in self.emp:
+            if i[2]>50000:
+                print("ID:",i[0],"\nName:",i[1],"\nSalary:",i[2])
+n=int(input("Enter no. of employee:"))
+e=employee()
+e.get1(n)
+e.display()
+e.search()
+e.high()
